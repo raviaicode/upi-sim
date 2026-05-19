@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: upi-sim
+  datasource:
+    url: jdbc:postgresql://localhost:5432/upisim
+    username: upisim
+    password: upisim
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        format_sql: false
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-secret-change-me-please-make-this-at-least-32-bytes-long}
+    ttl-minutes: 1440
